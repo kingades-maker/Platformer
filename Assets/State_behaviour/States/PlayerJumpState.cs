@@ -13,7 +13,7 @@ public class PlayerJumpState : BaseState<PlayerState>
     public override void EnterState()
     {
         // Apply jump force
-        _playerManager.rb.velocity = new Vector3(_playerManager.rb.velocity.x, 0, _playerManager.rb.velocity.z);
+        _playerManager.rb.linearVelocity = new Vector3(_playerManager.rb.linearVelocity.x, 0, _playerManager.rb.linearVelocity.z);
         _playerManager.rb.AddForce(Vector3.up * _playerManager.JumpForce, ForceMode.Impulse);
 
         _playerManager.anim.SetTrigger("Jump");
@@ -27,7 +27,7 @@ public class PlayerJumpState : BaseState<PlayerState>
         Vector3 targetVelocity = moveDirection * _playerManager.WalkSpeed;
 
         // Apply horizontal air control, preserving Y (gravity/jump velocity)
-        _playerManager.rb.velocity = new Vector3(targetVelocity.x, _playerManager.rb.velocity.y, targetVelocity.z);
+        _playerManager.rb.linearVelocity = new Vector3(targetVelocity.x, _playerManager.rb.linearVelocity.y, targetVelocity.z);
     }
 
     public override PlayerState GetNextState()

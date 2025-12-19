@@ -4,7 +4,8 @@ public class EnemyPoints : MonoBehaviour
 {
     public Vector3 current, target;  // fixed positions
     public float speed;
-
+    bool isMovingToTarget = true;
+   
     void Start()
     {
         transform.position = current;  // start at current
@@ -12,19 +13,17 @@ public class EnemyPoints : MonoBehaviour
 
     void Update()
     {
-        // Move toward the target
-        transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
-
-        // If we reached the target, swap current and target
-        if (Vector3.Distance(transform.position, target) < 0.1f)
+        if (isMovingToTarget)
         {
-            /*Vector3 oldTarg = target;
-            target = current;
-            current = oldTarg; */
-
-            (current, target) = (target, current); //makes no difference if values are swapped or not when using Tuple
-           
+            transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
+            
         }
+
+            if (Vector3.Distance(transform.position, target) < 0.1f)
+            {
+                
+                (current, target) = (target, current);
+            }
     }
 
     private void OnCollisionEnter(Collision other)

@@ -17,7 +17,7 @@ public class PlayerIdleState : BaseState<PlayerState>
         _playerManager.anim.SetBool("IsMoving", false);
 
         // 2. Movement: Stop all horizontal movement
-        _playerManager.rb.velocity = Vector3.zero;
+        _playerManager.rb.linearVelocity = Vector3.zero;
     }
 
     public override void UpdateState()

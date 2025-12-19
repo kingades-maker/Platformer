@@ -28,7 +28,7 @@ public class ExamplePlayerWalkState : BaseState<ExamplePlayerState>
 
         Vector3 targetVelocitiy = moveDirection * _sm.WalkSpeed;
 
-        _sm.rb.velocity = new Vector3(targetVelocitiy.x, _sm.rb.velocity.y, targetVelocitiy.z);
+        _sm.rb.linearVelocity = new Vector3(targetVelocitiy.x, _sm.rb.linearVelocity.y, targetVelocitiy.z);
     }
 
     public override ExamplePlayerState GetNextState()

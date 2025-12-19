@@ -23,7 +23,7 @@ public class ExamplePlayerSprintState : BaseState<ExamplePlayerState>
 
             Vector3 moveDirection = forwardMovement + strafeMovement;
             Vector3 targetVelocity = moveDirection * _sm.SprintSpeed;
-            _sm.rb.velocity = new Vector3(targetVelocity.x, _sm.rb.velocity.y, targetVelocity.z);
+            _sm.rb.linearVelocity = new Vector3(targetVelocity.x, _sm.rb.linearVelocity.y, targetVelocity.z);
         }
 
         public override ExamplePlayerState GetNextState()

@@ -26,7 +26,7 @@ public class PlayerSprintState : BaseState<PlayerState>
 
         // Apply sprint velocity, preserving Y (gravity)
         Vector3 targetVelocity = moveDirection * _playerManager.SprintSpeed;
-        _playerManager.rb.velocity = new Vector3(targetVelocity.x, _playerManager.rb.velocity.y, targetVelocity.z);
+        _playerManager.rb.linearVelocity = new Vector3(targetVelocity.x, _playerManager.rb.linearVelocity.y, targetVelocity.z);
 
         // 3. ROTATION LOGIC REMOVED
     }

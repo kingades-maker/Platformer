@@ -13,7 +13,7 @@ public class ExamplePlayerJumpState : BaseState<ExamplePlayerState>
 
     public override void EnterState()
     {
-        _sm.rb.velocity = new Vector3(_sm.rb.velocity.x, 0, _sm.rb.velocity.z);
+        _sm.rb.linearVelocity = new Vector3(_sm.rb.linearVelocity.x, 0, _sm.rb.linearVelocity.z);
         _sm.rb.AddForce(Vector3.up * _sm.JumpForce, ForceMode.Impulse);
         _sm.IsGrounded = false;
         _sm.anim.SetTrigger("Jump");
@@ -28,7 +28,7 @@ public class ExamplePlayerJumpState : BaseState<ExamplePlayerState>
         Vector3 targetVelocity = moveDirection * _sm.WalkSpeed * 0.5f;  // 50% speed in air
 
         // Apply horizontal air control, preserve Y (gravity/jump)
-        _sm.rb.velocity = new Vector3(targetVelocity.x, _sm.rb.velocity.y, targetVelocity.z);
+        _sm.rb.linearVelocity = new Vector3(targetVelocity.x, _sm.rb.linearVelocity.y, targetVelocity.z);
     }
 
     public override ExamplePlayerState GetNextState()

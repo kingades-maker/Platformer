@@ -15,7 +15,7 @@ public class ExamplePlayerIdleState : BaseState<ExamplePlayerState>
     public override void EnterState()
     {
         _sm.anim.SetBool("IsMoving", false);
-        _sm.rb.velocity = Vector3.zero;
+        _sm.rb.linearVelocity = Vector3.zero;
     }
 
     public override void UpdateState()
